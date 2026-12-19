@@ -1,4 +1,4 @@
-# Rental Payout Leakage Model
+# Car Rental Payout Leakage
 
 A reproducible model of what rental reimbursement and third-party loss-of-use payouts cost an auto insurer, and how much of that cost comes from rental days the insurer could have controlled.
 
