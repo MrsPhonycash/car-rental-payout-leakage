@@ -1,0 +1,90 @@
+{
+  "_description": "All inputs for the rental payout leakage model. Keys starting with an underscore are documentation only. Each input is tagged in _sources as 'sourced' (a public figure with a citation) or 'assumption' (a placeholder to replace with your own claims data).",
+  "_sources": {
+    "observed_lor_days": "sourced. Enterprise Rent-A-Car U.S. Length of Rental, Q2 2026: overall 15.1 days for collision-related rentals (includes ARMS direct-billed rentals); drivable 14.1; non-drivable 20.7; total loss 13.7. https://www.repairerdrivennews.com/wp-content/uploads/2026/08/US-English_Enterprise-LOR-Report_Q2-2026.pdf",
+    "daily_market_rate_usd": "sourced. FinanceBuzz, citing Fidelity, puts the average rental car at about $50 to $80 a day (updated Oct 2025). https://financebuzz.com/will-insurance-pay-rental-car-during-repairs",
+    "first_party_daily_limit_usd": "sourced, illustrative. MoneyGeek says most rental reimbursement policies cap daily payouts at $30 to $50; its example policy pays $40 a day up to $1,200. https://www.moneygeek.com/insurance/auto/does-it-cover-rental-car-costs/",
+    "first_party_max_benefit_usd": "sourced, illustrative. Same MoneyGeek example ($1,200 total).",
+    "first_party_max_days": "sourced. Experian says most rental reimbursement coverage lasts a maximum of 30 days. https://www.experian.com/blogs/ask-experian/how-long-will-insurance-pay-for-rental-car-after-accident/",
+    "inspection_wait_days": "sourced. Enterprise Q3 2025 LOR report: shops report waiting an average of 4.6 days for an insurer's in-shop inspection. https://www.enterprise.ca/content/dam/ent-brand/LOB/ReplacementResources/q3-2025/26_ENT_N02497_RLD-LOR-Q3-2025_USA.pdf",
+    "reconciliation_extra_days": "sourced. Mitchell says a submission that needs reconciliation can add 3 to 5 days. https://www.mitchell.com/print/pdf/node/25006",
+    "total_loss_share": "assumption. Share of rentals tied to total-loss claims. Replace with your own count.",
+    "repair_time_cv": "assumption. Coefficient of variation of necessary repair time. Changes the spread of days, not the mean.",
+    "first_party_share": "assumption. Share of rentals paid under the insured's own rental reimbursement coverage. The rest are third-party loss-of-use claims, which have no daily cap.",
+    "adjuster_loaded_hourly_usd": "assumption. Fully loaded adjuster cost per hour.",
+    "productive_hours_per_fte": "assumption. Productive hours per adjuster per year.",
+    "market_rate_multiplier": "assumption. Scales the sourced market rate. Used in sensitivity testing.",
+    "scenarios": "assumption. Leakage probabilities and hours per scenario are not measured. They describe what each practice is assumed to change. Replace them with your own claim-level data before quoting results."
+  },
+  "observed_lor_days": {
+    "drivable": 14.1,
+    "non_drivable": 20.7,
+    "total_loss": 13.7,
+    "overall": 15.1
+  },
+  "total_loss_share": 0.15,
+  "repair_time_cv": 0.35,
+  "daily_market_rate_usd": {
+    "low": 50,
+    "high": 80
+  },
+  "market_rate_multiplier": 1.0,
+  "first_party_share": 0.7,
+  "first_party_daily_limit_usd": 40,
+  "first_party_max_benefit_usd": 1200,
+  "first_party_max_days": 30,
+  "inspection_wait_days": 4.6,
+  "reconciliation_extra_days": [3, 5],
+  "adjuster_loaded_hourly_usd": 45,
+  "productive_hours_per_fte": 1600,
+  "scenarios": {
+    "industry_baseline": {
+      "description": "Current practice as observed. Rentals run until repair completion with routine insurer touchpoints and no enforced end-date checks.",
+      "p_inspection_wait": 0.25,
+      "inspection_wait_factor": 1.0,
+      "p_reconciliation": 0.20,
+      "p_post_ready_drift": 0.50,
+      "drift_max_days": 4,
+      "p_extension_without_auth": 0.0,
+      "extension_days": [2, 6],
+      "tl_settlement_lag_max_days": 4,
+      "negotiated_discount": 0.05,
+      "checkpoint_every_days": 0,
+      "intake_hours": 0.5,
+      "exception_hours": 0.75,
+      "checkpoint_hours": 0.0
+    },
+    "controlled": {
+      "description": "Due diligence at intake: estimate and repair plan verified, rental days authorized with a stated end date, inspection and parts scheduled up front, checkpoints every 5 days, total-loss settlement SLA.",
+      "p_inspection_wait": 0.25,
+      "inspection_wait_factor": 0.5,
+      "p_reconciliation": 0.08,
+      "p_post_ready_drift": 0.05,
+      "drift_max_days": 4,
+      "p_extension_without_auth": 0.0,
+      "extension_days": [2, 6],
+      "tl_settlement_lag_max_days": 1,
+      "negotiated_discount": 0.10,
+      "checkpoint_every_days": 5,
+      "intake_hours": 0.75,
+      "exception_hours": 0.75,
+      "checkpoint_hours": 0.2
+    },
+    "no_due_diligence": {
+      "description": "Stress case. Rental opened without verifying the estimate, no authorized end date, no checkpoints, market rate, and extensions granted without re-authorization.",
+      "p_inspection_wait": 0.35,
+      "inspection_wait_factor": 1.0,
+      "p_reconciliation": 0.35,
+      "p_post_ready_drift": 0.80,
+      "drift_max_days": 6,
+      "p_extension_without_auth": 0.25,
+      "extension_days": [2, 6],
+      "tl_settlement_lag_max_days": 8,
+      "negotiated_discount": 0.0,
+      "checkpoint_every_days": 0,
+      "intake_hours": 0.5,
+      "exception_hours": 1.0,
+      "checkpoint_hours": 0.0
+    }
+  }
+}

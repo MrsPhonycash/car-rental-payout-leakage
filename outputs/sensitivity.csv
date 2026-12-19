@@ -1,0 +1,10 @@
+input,low_value,high_value,cost_of_skipping_dd_at_low,cost_of_skipping_dd_at_high,swing
+First-party share of rentals (low = more third-party),0.5,0.9,364.5979,274.4762,90.1217
+No-DD post-ready drift probability,0.5,0.9,266.0571,337.6424,71.5853
+No-DD extension-without-authorization probability,0.1,0.4,285.8312,353.9517,68.1204
+First-party daily limit (USD),30,50,281.203,345.1357,63.9327
+Market rate multiplier,0.8,1.2,296.7102,345.0861,48.376
+Controlled reconciliation probability,0.04,0.15,326.7747,304.8623,21.9124
+Adjuster loaded hourly cost (USD),35,60,310.8192,331.8387,21.0195
+Total-loss share of rentals,0.1,0.25,316.383,323.4082,7.0252
+Repair-time spread (CV),0.25,0.5,321.3069,315.4714,5.8355

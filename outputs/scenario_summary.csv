@@ -1,0 +1,4 @@
+scenario,claims,first_party_claims,third_party_claims,mean_rental_days,p90_rental_days,insurer_controllable_days,controllable_share_pct,mean_first_party_payout,mean_third_party_payout,mean_insurer_outflow_per_claim,mean_customer_gap_first_party,mean_adjuster_hours_per_claim,mean_adjuster_cost_per_claim,mean_total_cost_per_claim,outflow_per_10k_claims,total_cost_per_10k_claims,adjuster_fte_per_10k_claims
+industry_baseline,10000,7077,2923,15.0674,22.3083,2.9473,19.561,597.9354,935.5262,696.6132,331.9295,1.2732,57.2963,753.9095,6966132.0896,7539094.5896,7.9578
+controlled,10000,7077,2923,13.0445,19.7619,0.9244,7.0868,519.1164,765.038,590.9993,244.3758,1.4473,65.1278,656.1271,5909992.8327,6561271.0827,9.0455
+no_due_diligence,10000,7077,2923,18.6039,26.8722,6.4838,34.8517,734.5554,1214.0649,874.716,474.5637,2.2873,102.9285,977.6445,8747159.9759,9776444.9759,14.2956
